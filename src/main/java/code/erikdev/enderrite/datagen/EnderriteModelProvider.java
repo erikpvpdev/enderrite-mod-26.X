@@ -15,6 +15,8 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 
+import java.util.Map;
+
 public class EnderriteModelProvider extends ModelProvider {
     public EnderriteModelProvider(PackOutput output) {
         super(output, EnderriteMod.MOD_ID);
@@ -111,7 +113,6 @@ public class EnderriteModelProvider extends ModelProvider {
                 ModelTemplates.FLAT_ITEM
         );
 
-
         itemModels.generateFlatItem(EnderriteItems.ENDERRITE_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(EnderriteItems.ENDERRITE_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(EnderriteItems.ENDERRITE_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -119,11 +120,7 @@ public class EnderriteModelProvider extends ModelProvider {
         itemModels.generateFlatItem(EnderriteItems.ENDERRITE_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateSpear(EnderriteItems.ENDERRITE_SPEAR.get());
 
-        itemModels.generateTrimmableItem(EnderriteItems.ENDERRITE_HELMET.get(), ModArmorMaterials.ENDERRITE_KEY, ItemModelGenerators.TRIM_PREFIX_HELMET, false);
-        itemModels.generateTrimmableItem(EnderriteItems.ENDERRITE_CHESTPLATE.get(), ModArmorMaterials.ENDERRITE_KEY, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
-        itemModels.generateTrimmableItem(EnderriteItems.ENDERRITE_LEGGINGS.get(), ModArmorMaterials.ENDERRITE_KEY, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
-        itemModels.generateTrimmableItem(EnderriteItems.ENDERRITE_BOOTS.get(), ModArmorMaterials.ENDERRITE_KEY, ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
-
+        itemModels.generateTrimmableArmorSet(EnderriteItems.ENDERRITE_HELMET.get(),EnderriteItems.ENDERRITE_CHESTPLATE.get(), EnderriteItems.ENDERRITE_LEGGINGS.get(), EnderriteItems.ENDERRITE_BOOTS.get(), false, Map.of());
 
     }
 }

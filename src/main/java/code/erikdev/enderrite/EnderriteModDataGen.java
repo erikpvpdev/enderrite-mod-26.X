@@ -18,17 +18,17 @@ public class EnderriteModDataGen {
     public static void gatherClientData(GatherDataEvent.Client event) {
         DataGenerator generator = event.getGenerator();
         PackOutput packOutput = generator.getPackOutput();
-        var lookupProvider = event.getLookupProvider();
+        var lookupProvider = event.getReloadableLookupProvider();
 
         generator.addProvider(true, new EnderriteModelProvider(packOutput));
         generator.addProvider(true, new ModBlockTagsProvider(packOutput, lookupProvider));
-        generator.addProvider(true, new LootTableProvider(packOutput, Collections.emptySet(),
-                List.of(new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK)), lookupProvider));
+        // generator.addProvider(true, new LootTableProvider(packOutput, Collections.emptySet(),
+        //        List.of(new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK)), lookupProvider));
 
-        generator.addProvider(true, new ModRecipeProvider.Runner(packOutput, lookupProvider));
+        // generator.addProvider(true, new ModRecipeProvider.Runner(packOutput, lookupProvider));
 
         generator.addProvider(true, new ModEquipmentAssetProvider(packOutput));
-        generator.addProvider(true, new EnderriteAdvancements(packOutput, lookupProvider));
+        // generator.addProvider(true, new EnderriteAdvancements(packOutput, lookupProvider));
         generator.addProvider(true, new ModDatapackProvider(packOutput, lookupProvider));
         generator.addProvider(true, new ModDataMapProvider(packOutput, lookupProvider));
         generator.addProvider(true, new ModItemTagsProvider(packOutput, lookupProvider));

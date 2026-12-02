@@ -11,8 +11,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -88,9 +91,9 @@ public class EnderriteBlocks {
                 }
             });
     public static final DeferredBlock<Block> CHORUS_LEAVES = registerBlock("chorus_leaves",
-            properties -> new UntintedParticleLeavesBlock(0.01f, ParticleTypes.CHERRY_LEAVES,
+            properties -> new UntintedParticleLeavesBlock(0.01f, ParticleTypes.CHERRY_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(),
                     properties.mapColor(MapColor.METAL).strength(0.2F).randomTicks().sound(SoundType.GRASS)
-                            .noOcclusion().isValidSpawn(Blocks::ocelotOrParrot).ignitedByLava().pushReaction(PushReaction.DESTROY)) {
+                            .noOcclusion().isValidSpawn(Blocks::ocelotOrParrot).ignitedByLava().pushReaction(PushReaction.POPPED)) {
                 @Override
                 public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
                     return true;
@@ -117,10 +120,10 @@ public class EnderriteBlocks {
     public static final DeferredBlock<Block> CHORUS_PRESSURE_PLATE = registerBlock("chorus_pressure_plate",
             properties -> new PressurePlateBlock(BlockSetType.CHERRY, properties
                     .mapColor(MapColor.COLOR_BLUE).forceSolidOn().instrument(NoteBlockInstrument.BASS)
-                    .requiresCorrectToolForDrops().noCollision().strength(0.5F).pushReaction(PushReaction.DESTROY)));
+                    .requiresCorrectToolForDrops().noCollision().strength(0.5F).pushReaction(PushReaction.POPPED)));
     public static final DeferredBlock<Block> CHORUS_BUTTON = registerBlock("chorus_button",
             properties -> new ButtonBlock(BlockSetType.CHERRY, 20, properties
-                    .noCollision().strength(0.5F).pushReaction(PushReaction.DESTROY)));
+                    .noCollision().strength(0.5F).pushReaction(PushReaction.POPPED)));
 
     public static final DeferredBlock<Block> CHORUS_FENCE = registerBlock("chorus_fence",
             properties -> new FenceBlock(properties.strength(2F)

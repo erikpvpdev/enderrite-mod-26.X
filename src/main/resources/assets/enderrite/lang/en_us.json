@@ -37,6 +37,8 @@
   "block.enderrite.grass": "Wild Grass",
   "block.enderrite.end_spore": "End Spore",
   "block.enderrite.chorus_roots": "Chorus Roots",
+  "block.enderrite.spore_lantern": "Spore Lantern",
+  "block.enderrite.spore_torch": "Spore Torch",
 
   "enderrite.configuration.title": "Enderrite Mod Configs",
   "enderrite.configuration.section.enderrite.common.toml": "Enderrite Mod Configs",

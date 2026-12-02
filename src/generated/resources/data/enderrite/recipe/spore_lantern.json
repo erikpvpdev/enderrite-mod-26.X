@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "ENDERRITE",
+  "key": {
+    "A": "minecraft:iron_nugget",
+    "S": "enderrite:end_spore"
+  },
+  "pattern": [
+    " A ",
+    "ASA",
+    " A "
+  ],
+  "result": {
+    "id": "enderrite:spore_lantern"
+  }
+}
