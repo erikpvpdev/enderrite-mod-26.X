@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enderrite:enderrite_boots"
+        "recipes": "enderrite:enderrite_boots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

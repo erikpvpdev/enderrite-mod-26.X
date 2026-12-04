@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enderrite:chorus_planks"
+        "recipes": "enderrite:chorus_planks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

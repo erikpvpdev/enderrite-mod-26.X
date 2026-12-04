@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enderrite:chorus_stairs"
+        "recipes": "enderrite:chorus_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

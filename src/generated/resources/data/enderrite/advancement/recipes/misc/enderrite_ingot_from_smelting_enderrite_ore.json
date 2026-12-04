@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enderrite:enderrite_ingot_from_smelting_enderrite_ore"
+        "recipes": "enderrite:enderrite_ingot_from_smelting_enderrite_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

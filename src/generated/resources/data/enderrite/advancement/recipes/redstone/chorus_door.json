@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enderrite:chorus_door"
+        "recipes": "enderrite:chorus_door"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enderrite:enderrite_shovel"
+        "recipes": "enderrite:enderrite_shovel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

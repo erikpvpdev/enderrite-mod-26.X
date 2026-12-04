@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enderrite:enderrite_chestplate"
+        "recipes": "enderrite:enderrite_chestplate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -2,9 +2,9 @@ package code.erikdev.enderrite;
 
 import code.erikdev.enderrite.datagen.*;
 import code.erikdev.enderrite.worldgen.ModBiomeModifiers;
+import code.erikdev.enderrite.worldgen.ModFeatures;
 import code.erikdev.enderrite.worldgen.ModPlacedFeatures;
 import code.erikdev.enderrite.worldgen.biome.ModBiomes;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -26,6 +26,7 @@ public class EnderriteModDataGen {
     public static void gatherDataRegistryEntries(GatherDataRegistryEntriesEvent event) {
         event.gatherFor(EnderriteMod.MOD_ID, Identifier.DEFAULT_NAMESPACE)
                 .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
+                .add(Registries.FEATURE, ModFeatures::bootstrap)
                 .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap)
                 .add(Registries.BIOME, ModBiomes::bootstrap)
 

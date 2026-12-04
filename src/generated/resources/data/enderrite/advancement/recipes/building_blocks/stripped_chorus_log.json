@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enderrite:stripped_chorus_log"
+        "recipes": "enderrite:stripped_chorus_log"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

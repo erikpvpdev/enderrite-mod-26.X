@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enderrite:chorus_pressure_plate"
+        "recipes": "enderrite:chorus_pressure_plate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -6,6 +6,8 @@ import code.erikdev.enderrite.item.EnderriteItems;
 import code.erikdev.enderrite.particle.EnderriteParticles;
 import code.erikdev.enderrite.worldgen.biome.ModBiomes;
 import code.erikdev.enderrite.worldgen.biome.ModMaterialRules;
+import code.erikdev.enderrite.worldgen.tree.ModFoliagePlacerTypes;
+import code.erikdev.enderrite.worldgen.tree.ModTrunkPlacerTypes;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -38,6 +40,9 @@ public class EnderriteMod {
 
         EnderriteCreativeModeTab.register(modEventBus);
         EnderriteParticles.PARTICLE_TYPES.register(modEventBus);
+
+        ModTrunkPlacerTypes.register(modEventBus);
+        ModFoliagePlacerTypes.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.SYNCED, Config.SPEC);
     }

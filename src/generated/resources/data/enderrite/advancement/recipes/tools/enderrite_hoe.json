@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enderrite:enderrite_hoe"
+        "recipes": "enderrite:enderrite_hoe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

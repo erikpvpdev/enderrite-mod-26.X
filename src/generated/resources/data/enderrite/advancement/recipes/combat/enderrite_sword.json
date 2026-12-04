@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enderrite:enderrite_sword"
+        "recipes": "enderrite:enderrite_sword"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

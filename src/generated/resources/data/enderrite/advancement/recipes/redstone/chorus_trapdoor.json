@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enderrite:chorus_trapdoor"
+        "recipes": "enderrite:chorus_trapdoor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enderrite:enderrite_ingot"
+        "recipes": "enderrite:enderrite_ingot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

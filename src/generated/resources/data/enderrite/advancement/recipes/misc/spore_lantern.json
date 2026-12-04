@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enderrite:spore_lantern"
+        "recipes": "enderrite:spore_lantern"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

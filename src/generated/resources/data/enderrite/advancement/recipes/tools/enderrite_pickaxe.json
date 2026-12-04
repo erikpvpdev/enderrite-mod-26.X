@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enderrite:enderrite_pickaxe"
+        "recipes": "enderrite:enderrite_pickaxe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
