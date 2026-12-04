@@ -1,7 +1,6 @@
 package code.erikdev.enderrite.creativemodetab;
 
 import code.erikdev.enderrite.EnderriteMod;
-import code.erikdev.enderrite.EnderriteModDataGen;
 import code.erikdev.enderrite.block.EnderriteBlocks;
 import code.erikdev.enderrite.item.EnderriteItems;
 import net.minecraft.core.registries.Registries;

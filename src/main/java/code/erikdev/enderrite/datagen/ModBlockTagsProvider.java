@@ -32,14 +32,14 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(EnderriteBlocks.getRK(EnderriteBlocks.LIBRARIAN_TOME.get()));
 
         tag(BlockTags.LEAVES)
-                .add(EnderriteBlocks.CHORUS_LEAVES.getKey());
+                .add(EnderriteBlocks.CHORUS_LEAVES.key());
         tag(BlockTags.PLANKS)
-                .add(EnderriteBlocks.CHORUS_PLANKS.getKey());
+                .add(EnderriteBlocks.CHORUS_PLANKS.key());
         tag(BlockItemTags.LOGS_THAT_BURN.block())
-                .add(EnderriteBlocks.CHORUS_LOG.getKey())
-                .add(EnderriteBlocks.CHORUS_WOOD.getKey())
-                .add(EnderriteBlocks.STRIPPED_CHORUS_LOG.getKey())
-                .add(EnderriteBlocks.STRIPPED_CHORUS_WOOD.getKey());
+                .add(EnderriteBlocks.CHORUS_LOG.key())
+                .add(EnderriteBlocks.CHORUS_WOOD.key())
+                .add(EnderriteBlocks.STRIPPED_CHORUS_LOG.key())
+                .add(EnderriteBlocks.STRIPPED_CHORUS_WOOD.key());
         tag(BlockTags.STAIRS)
                 .add(EnderriteBlocks.getRK(EnderriteBlocks.CHORUS_STAIRS.get()));
         tag(BlockTags.SLABS)

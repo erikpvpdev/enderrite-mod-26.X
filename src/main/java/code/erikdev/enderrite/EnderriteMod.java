@@ -4,6 +4,8 @@ import code.erikdev.enderrite.block.EnderriteBlocks;
 import code.erikdev.enderrite.creativemodetab.EnderriteCreativeModeTab;
 import code.erikdev.enderrite.item.EnderriteItems;
 import code.erikdev.enderrite.particle.EnderriteParticles;
+import code.erikdev.enderrite.worldgen.biome.ModBiomes;
+import code.erikdev.enderrite.worldgen.biome.ModMaterialRules;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -16,6 +18,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import terrablender.api.MaterialRuleManager;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(EnderriteMod.MOD_ID)
@@ -36,11 +39,15 @@ public class EnderriteMod {
         EnderriteCreativeModeTab.register(modEventBus);
         EnderriteParticles.PARTICLE_TYPES.register(modEventBus);
 
-        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SYNCED, Config.SPEC);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> {
+            ModBiomes.registerBiomes();
 
+            MaterialRuleManager.addRules(MaterialRuleManager.RuleCategory.END, MOD_ID, ModMaterialRules::makeModEndRules);
+        });
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call

@@ -11,10 +11,8 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.OreFeature;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
-public class ModConfiguredFeatures {
+public class ModFeatures {
     public static final ResourceKey<Feature> END_AZURITE_ORE_KEY = registerKey("end_azurite_ore");
-
-
     public static void bootstrap(BootstrapContext<Feature> context) {
         RuleTest endReplaceables = new BlockMatchTest(Blocks.END_STONE);
 
