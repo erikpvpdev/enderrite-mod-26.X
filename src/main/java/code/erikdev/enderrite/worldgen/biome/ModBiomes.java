@@ -9,20 +9,17 @@ import net.minecraft.world.level.biome.Biome;
 import terrablender.api.EndBiomeRegistry;
 
 public class ModBiomes {
+
     public static final ResourceKey<Biome> END_WILDS = registerBiomeKey("end_wilds");
-
     public static void registerBiomes() {
-
-        EndBiomeRegistry.registerHighlandsBiome(END_WILDS, 20);
+        EndBiomeRegistry.registerMidlandsBiome(END_WILDS, 20);
     }
-
     public static void bootstrap(BootstrapContext<Biome> context) {
         var carvers = context.lookup(Registries.CARVER);
         var placedFeatures = context.lookup(Registries.PLACED_FEATURE);
 
         register(context, END_WILDS, ModEndBiomes.endWilds(placedFeatures, carvers));
     }
-
     private static void register(BootstrapContext<Biome> context, ResourceKey<Biome> key, Biome biome) {
         context.register(key, biome);
     }

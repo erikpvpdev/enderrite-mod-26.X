@@ -12,11 +12,11 @@ import net.minecraft.world.level.levelgen.feature.OreFeature;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 public class ModFeatures {
-    public static final ResourceKey<Feature> END_AZURITE_ORE_KEY = registerKey("end_azurite_ore");
+    public static final ResourceKey<Feature> ENDERRITE_ORE_KEY = registerKey("enderrite_ore");
     public static void bootstrap(BootstrapContext<Feature> context) {
         RuleTest endReplaceables = new BlockMatchTest(Blocks.END_STONE);
 
-        context.register(END_AZURITE_ORE_KEY, new OreFeature(endReplaceables,
+        context.register(ENDERRITE_ORE_KEY, new OreFeature(endReplaceables,
                 EnderriteBlocks.ENDERRITE_ORE.get().defaultBlockState(), 6));
 
     }

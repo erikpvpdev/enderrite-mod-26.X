@@ -4,6 +4,7 @@ import code.erikdev.enderrite.datagen.*;
 import code.erikdev.enderrite.worldgen.ModBiomeModifiers;
 import code.erikdev.enderrite.worldgen.ModPlacedFeatures;
 import code.erikdev.enderrite.worldgen.biome.ModBiomes;
+import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;

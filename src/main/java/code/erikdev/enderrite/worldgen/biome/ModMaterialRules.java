@@ -12,9 +12,8 @@ import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
 
 public class ModMaterialRules {
-    private static final MaterialRule END_STONE = makeStateRule(Blocks.END_STONE);
-
     private static final MaterialRule END_GRASS = makeStateRule(EnderriteBlocks.END_GRASS.get());
+    private static final MaterialRule END_STONE = makeStateRule(Blocks.END_STONE);
 
     private static final MaterialCondition ON_FLOOR = MaterialRules.stoneDepthCheck(0, false, CaveSurface.FLOOR);
 

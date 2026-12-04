@@ -16,12 +16,12 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import java.util.List;
 
 public class ModPlacedFeatures {
-    public static final ResourceKey<PlacedFeature> END_AZURITE_ORE_PLACED_KEY = registerKey("end_azurite_ore_placed");
+    public static final ResourceKey<PlacedFeature> ENDERRITE_ORE_PLACED_KEY = registerKey("enderrite_ore_placed");
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
         var configuredFeatures = context.lookup(Registries.FEATURE);
 
-        register(context, END_AZURITE_ORE_PLACED_KEY, configuredFeatures.getOrThrow(ModFeatures.END_AZURITE_ORE_KEY),
+        register(context, ENDERRITE_ORE_PLACED_KEY, configuredFeatures.getOrThrow(ModFeatures.ENDERRITE_ORE_KEY),
                 OrePlacements.rareOrePlacement(20,
                         HeightRangePlacement.triangle(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(80))));
 
