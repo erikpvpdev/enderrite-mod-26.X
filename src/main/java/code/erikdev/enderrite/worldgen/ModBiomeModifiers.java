@@ -33,8 +33,8 @@ public class ModBiomeModifiers {
                                 biomes.getOrThrow(ModBiomes.END_WILDS)
                         ),
                         HolderSet.direct(
-                                placedFeatures.getOrThrow(ModPlacedFeatures.CHORUSWOOD_PLACED_KEY),
-                                placedFeatures.getOrThrow(ModPlacedFeatures.CHORUSWOOD_SMALL_PLACED_KEY)
+                                placedFeatures.getOrThrow(ModPlacedFeatures.CHORUSWOOD_SMALL_PLACED_KEY),
+                                placedFeatures.getOrThrow(ModPlacedFeatures.CHORUSWOOD_PLACED_KEY)
                         ),
                         GenerationStep.Decoration.VEGETAL_DECORATION
                 )

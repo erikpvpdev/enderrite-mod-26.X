@@ -37,7 +37,7 @@ public class ModPlacedFeatures {
                 CHORUSWOOD_PLACED_KEY,
                 configuredFeatures.getOrThrow(ModFeatures.CHORUS_WOOD_KEY),
                 bigChoruswoodPlacement(
-                        PlacementUtils.countExtra(30, 0.1f, 2)
+                        PlacementUtils.countExtra(0, 0.1f, 1)
                 )
         );
 
@@ -46,7 +46,7 @@ public class ModPlacedFeatures {
                 CHORUSWOOD_SMALL_PLACED_KEY,
                 configuredFeatures.getOrThrow(ModFeatures.CHORUS_WOOD_SMALL_KEY),
                 smallChoruswoodPlacement(
-                        PlacementUtils.countExtra(50, 0.1f, 2)
+                        PlacementUtils.countExtra(3, 0.1f, 1)
                 )
         );    }
 
