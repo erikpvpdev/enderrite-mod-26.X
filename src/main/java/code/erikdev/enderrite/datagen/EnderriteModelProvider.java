@@ -113,6 +113,23 @@ public class EnderriteModelProvider extends ModelProvider {
                 ModelTemplates.FLAT_ITEM
         );
 
+        blockModels.createCrossBlock(
+                EnderriteBlocks.CHORUS_SAPLING.get(),
+                BlockModelGenerators.PlantType.NOT_TINTED,
+                TextureMapping.cross(
+                        new Material(
+                                Identifier.fromNamespaceAndPath(
+                                        EnderriteMod.MOD_ID,
+                                        "item/chorus_sapling"
+                                )
+                        )
+                )
+        );
+        itemModels.generateFlatItem(
+                EnderriteBlocks.CHORUS_SAPLING.asItem(),
+                ModelTemplates.FLAT_ITEM
+        );
+
         itemModels.generateFlatItem(EnderriteItems.ENDERRITE_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(EnderriteItems.ENDERRITE_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(EnderriteItems.ENDERRITE_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);

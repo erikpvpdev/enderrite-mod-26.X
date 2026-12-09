@@ -41,6 +41,7 @@ public class EnderriteModDataGen {
         PackOutput packOutput = generator.getPackOutput();
         var lookupProvider = event.getReloadableLookupProvider();
 
+        generator.addProvider(true, new EnderriteModelProvider(packOutput));
         generator.addProvider(true, new ModBlockTagsProvider(packOutput, lookupProvider));
 
         generator.addProvider(true, new ModDataMapProvider(packOutput, lookupProvider));
