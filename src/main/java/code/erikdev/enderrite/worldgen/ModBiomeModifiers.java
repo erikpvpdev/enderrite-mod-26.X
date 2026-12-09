@@ -27,10 +27,18 @@ public class ModBiomeModifiers {
                 HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.END_AZURITE_ORE_PLACED_KEY)),
                 GenerationStep.Decoration.UNDERGROUND_ORES));
 
-        context.register(ADD_TREE_CHORUSWOOD, new BiomeModifiers.AddFeaturesBiomeModifier(
-                HolderSet.direct(biomes.getOrThrow(ModBiomes.END_WILDS)),
-                HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.CHORUSWOOD_PLACED_KEY)),
-                GenerationStep.Decoration.VEGETAL_DECORATION));
+        context.register(ADD_TREE_CHORUSWOOD,
+                new BiomeModifiers.AddFeaturesBiomeModifier(
+                        HolderSet.direct(
+                                biomes.getOrThrow(ModBiomes.END_WILDS)
+                        ),
+                        HolderSet.direct(
+                                placedFeatures.getOrThrow(ModPlacedFeatures.CHORUSWOOD_PLACED_KEY),
+                                placedFeatures.getOrThrow(ModPlacedFeatures.CHORUSWOOD_SMALL_PLACED_KEY)
+                        ),
+                        GenerationStep.Decoration.VEGETAL_DECORATION
+                )
+        );
 
     }
     private static ResourceKey<BiomeModifier> registerKey(String name) {

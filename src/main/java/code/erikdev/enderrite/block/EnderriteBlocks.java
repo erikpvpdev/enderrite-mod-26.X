@@ -4,6 +4,7 @@ import code.erikdev.enderrite.EnderriteMod;
 import code.erikdev.enderrite.block.custom.*;
 import code.erikdev.enderrite.block.custom.ShortDryGrassBlock;
 import code.erikdev.enderrite.item.EnderriteItems;
+import code.erikdev.enderrite.worldgen.tree.ModTreeGrowers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -163,6 +164,19 @@ public class EnderriteBlocks {
 
     public static final DeferredBlock<Block> CHORUS_ROOTS =
             registerBlock("chorus_roots", properties -> new ShortDryGrassBlock(properties.sound(SoundType.GRASS).noCollision()));
+
+
+    public static final DeferredBlock<Block> CHORUS_SAPLING =
+            registerBlock("chorus_sapling", properties ->
+                    new SaplingBlock(
+                            ModTreeGrowers.CHORUSWOOD,
+                            properties
+                                    .noCollision()
+                                    .randomTicks()
+                                    .instabreak()
+                                    .sound(SoundType.GRASS)
+                    )
+            );
 
     public static ResourceKey<Block> getRK(Block block) {
         return BuiltInRegistries.BLOCK.getResourceKey(block).get();

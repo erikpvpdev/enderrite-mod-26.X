@@ -3,6 +3,7 @@ package code.erikdev.enderrite.worldgen;
 import code.erikdev.enderrite.EnderriteMod;
 import code.erikdev.enderrite.block.EnderriteBlocks;
 import net.minecraft.core.Holder;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.OrePlacements;
@@ -11,17 +12,17 @@ import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
+import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
-import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.placement.PlacementModifier;
+import net.minecraft.world.level.levelgen.placement.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ModPlacedFeatures {
     public static final ResourceKey<PlacedFeature> END_AZURITE_ORE_PLACED_KEY = registerKey("end_azurite_ore_placed");
 
-
+    public static final ResourceKey<PlacedFeature> CHORUSWOOD_SMALL_PLACED_KEY = registerKey("choruswood_small_placed");
     public static final ResourceKey<PlacedFeature> CHORUSWOOD_PLACED_KEY = registerKey("choruswood_placed");
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
@@ -30,11 +31,79 @@ public class ModPlacedFeatures {
         register(context, END_AZURITE_ORE_PLACED_KEY, configuredFeatures.getOrThrow(ModFeatures.END_AZURITE_ORE_KEY),
                 OrePlacements.rareOrePlacement(20,
                         HeightRangePlacement.triangle(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(80))));
-        register(context, CHORUSWOOD_PLACED_KEY, configuredFeatures.getOrThrow(ModFeatures.CHORUS_WOOD_KEY),
-                VegetationPlacements.treePlacement(PlacementUtils.countExtra(3, 0.1f, 2),
-                        EnderriteBlocks.CHORUS_ROOTS.get()));
 
+        register(
+                context,
+                CHORUSWOOD_PLACED_KEY,
+                configuredFeatures.getOrThrow(ModFeatures.CHORUS_WOOD_KEY),
+                bigChoruswoodPlacement(
+                        PlacementUtils.countExtra(30, 0.1f, 2)
+                )
+        );
+
+        register(
+                context,
+                CHORUSWOOD_SMALL_PLACED_KEY,
+                configuredFeatures.getOrThrow(ModFeatures.CHORUS_WOOD_SMALL_KEY),
+                smallChoruswoodPlacement(
+                        PlacementUtils.countExtra(50, 0.1f, 2)
+                )
+        );    }
+
+    private static List<PlacementModifier> smallChoruswoodPlacement(
+            PlacementModifier frequency
+    ) {
+        return addTreeFilter(
+                frequency,
+                BlockPredicate.allOf(
+                        BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                        noExistingTree(0, 0)
+                )
+        );
     }
+
+    private static List<PlacementModifier> bigChoruswoodPlacement(
+            PlacementModifier frequency
+    ) {
+        return addTreeFilter(
+                frequency,
+                BlockPredicate.allOf(
+                        BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                        noExistingTree(0, 0),
+                        noExistingTree(1, 0),
+                        noExistingTree(0, 1),
+                        noExistingTree(1, 1)
+                )
+        );
+    }
+
+    private static List<PlacementModifier> addTreeFilter(
+            PlacementModifier frequency,
+            BlockPredicate predicate
+    ) {
+        List<PlacementModifier> modifiers = new ArrayList<>(
+                VegetationPlacements.treePlacement(frequency)
+        );
+
+        modifiers.add(
+                BlockPredicateFilter.forPredicate(predicate)
+        );
+
+        return List.copyOf(modifiers);
+    }
+
+    private static BlockPredicate noExistingTree(int x, int z) {
+        return BlockPredicate.not(
+                BlockPredicate.matchesBlocks(
+                        new Vec3i(x, -1, z),
+                        List.of(
+                                EnderriteBlocks.CHORUS_LOG.get(),
+                                EnderriteBlocks.CHORUS_LEAVES.get()
+                        )
+                )
+        );
+    }
+
 
     private static ResourceKey<PlacedFeature> registerKey(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(EnderriteMod.MOD_ID, name));

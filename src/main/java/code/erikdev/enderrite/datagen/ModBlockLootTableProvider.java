@@ -51,6 +51,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(EnderriteBlocks.CHORUS_DOOR.get());
         dropSelf(EnderriteBlocks.END_STONE_PILLARS.get());
         dropSelf(EnderriteBlocks.CRACKED_END_STONE_BRICKS.get());
+        dropWhenSilkTouch(EnderriteBlocks.CHORUS_SAPLING.get());
         add(EnderriteBlocks.CHORUS_ROOTS.get(),
                 createShearsOnlyDrop(EnderriteBlocks.CHORUS_ROOTS.get()));
         add(EnderriteBlocks.END_SPORE.get(),

@@ -2,8 +2,6 @@ package code.erikdev.enderrite.worldgen;
 
 import code.erikdev.enderrite.EnderriteMod;
 import code.erikdev.enderrite.block.EnderriteBlocks;
-import code.erikdev.enderrite.worldgen.tree.InvertedPyramidFoliagePlacer;
-import code.erikdev.enderrite.worldgen.tree.SpiralTrunkPlacer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
@@ -15,33 +13,82 @@ import net.minecraft.world.level.levelgen.feature.OreFeature;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.feature.trunkplacers.MegaJungleTrunkPlacer;
+import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.MegaJungleFoliagePlacer;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 
 public class ModFeatures {
-    public static final ResourceKey<Feature> END_AZURITE_ORE_KEY = registerKey("end_azurite_ore");
 
-    public static final ResourceKey<Feature> CHORUS_WOOD_KEY = registerKey("chorus_wood_ore");
+    public static final ResourceKey<Feature> END_AZURITE_ORE_KEY =
+            registerKey("end_azurite_ore");
+
+    public static final ResourceKey<Feature> CHORUS_WOOD_KEY =
+            registerKey("chorus_wood_ore");
+
+    public static final ResourceKey<Feature> CHORUS_WOOD_SMALL_KEY =
+            registerKey("chorus_wood_small");
+
     public static void bootstrap(BootstrapContext<Feature> context) {
+
         RuleTest endReplaceables = new BlockMatchTest(Blocks.END_STONE);
 
-        context.register(END_AZURITE_ORE_KEY, new OreFeature(endReplaceables,
-                EnderriteBlocks.ENDERRITE_ORE.get().defaultBlockState(), 6));
+        context.register(
+                END_AZURITE_ORE_KEY,
+                new OreFeature(
+                        endReplaceables,
+                        EnderriteBlocks.ENDERRITE_ORE.get().defaultBlockState(),
+                        6
+                )
+        );
 
         context.register(CHORUS_WOOD_KEY, new TreeFeature.Builder(
+
                 BlockStateProvider.of(EnderriteBlocks.CHORUS_LOG.get()),
-                new SpiralTrunkPlacer(4, 3, 4),
-                //new ForkingTrunkPlacer(4, 3, 4),
+
+                new MegaJungleTrunkPlacer(18, 6, 8),
 
                 BlockStateProvider.of(EnderriteBlocks.CHORUS_LEAVES.get()),
-                new InvertedPyramidFoliagePlacer(ConstantInt.of(1), ConstantInt.of(1), 3),
-                // new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(3), 3),
+
+                new MegaJungleFoliagePlacer(
+                        ConstantInt.of(3),
+                        ConstantInt.of(0),
+                        2
+                ),
 
                 new TwoLayersFeatureSize(1, 0, 2),
-                BlockStateProvider.holderOf(Blocks.DIRT)).build());
 
-}
+                BlockStateProvider.holderOf(EnderriteBlocks.END_GRASS.get())
+
+        ).build());
+
+        context.register(CHORUS_WOOD_SMALL_KEY, new TreeFeature.Builder(
+
+                BlockStateProvider.of(EnderriteBlocks.CHORUS_LOG.get()),
+
+                new StraightTrunkPlacer(7, 2, 3),
+
+                BlockStateProvider.of(EnderriteBlocks.CHORUS_LEAVES.get()),
+
+                new BlobFoliagePlacer(
+                        ConstantInt.of(2),
+                        ConstantInt.of(0),
+                        2
+                ),
+
+                new TwoLayersFeatureSize(1, 0, 2),
+
+                BlockStateProvider.holderOf(EnderriteBlocks.END_GRASS.get())
+
+        ).build());
+    }
+
     public static ResourceKey<Feature> registerKey(String name) {
-        return ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath(EnderriteMod.MOD_ID, name));
+        return ResourceKey.create(
+                Registries.FEATURE,
+                Identifier.fromNamespaceAndPath(EnderriteMod.MOD_ID, name)
+        );
     }
 }

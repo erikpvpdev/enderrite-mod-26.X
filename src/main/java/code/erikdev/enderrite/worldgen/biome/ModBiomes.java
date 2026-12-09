@@ -7,12 +7,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import terrablender.api.EndBiomeRegistry;
-
 public class ModBiomes {
 
     public static final ResourceKey<Biome> END_WILDS = registerBiomeKey("end_wilds");
     public static void registerBiomes() {
-        EndBiomeRegistry.registerMidlandsBiome(END_WILDS, 20);
+        EndBiomeRegistry.registerHighlandsBiome(END_WILDS, 20);
     }
     public static void bootstrap(BootstrapContext<Biome> context) {
         var carvers = context.lookup(Registries.CARVER);
