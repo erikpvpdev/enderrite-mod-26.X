@@ -10,6 +10,7 @@ import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.OreFeature;
+import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
@@ -30,6 +31,15 @@ public class ModFeatures {
 
     public static final ResourceKey<Feature> CHORUS_WOOD_SMALL_KEY =
             registerKey("chorus_wood_small");
+
+    public static final ResourceKey<Feature> END_WILDS_GRASS_KEY =
+            registerKey("end_wilds_grass");
+
+    public static final ResourceKey<Feature> END_WILDS_END_SPORE_KEY =
+            registerKey("end_wilds_end_spore");
+
+    public static final ResourceKey<Feature> END_WILDS_CHORUS_ROOTS_KEY =
+            registerKey("end_wilds_chorus_roots");
 
     public static void bootstrap(BootstrapContext<Feature> context) {
 
@@ -83,6 +93,21 @@ public class ModFeatures {
                 BlockStateProvider.holderOf(EnderriteBlocks.END_GRASS.get())
 
         ).build());
+
+        context.register(
+                END_WILDS_GRASS_KEY,
+                new SimpleBlockFeature(BlockStateProvider.of(EnderriteBlocks.GRASS.get()))
+        );
+
+        context.register(
+                END_WILDS_END_SPORE_KEY,
+                new SimpleBlockFeature(BlockStateProvider.of(EnderriteBlocks.END_SPORE.get()))
+        );
+
+        context.register(
+                END_WILDS_CHORUS_ROOTS_KEY,
+                new SimpleBlockFeature(BlockStateProvider.of(EnderriteBlocks.CHORUS_ROOTS.get()))
+        );
     }
 
     public static ResourceKey<Feature> registerKey(String name) {

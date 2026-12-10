@@ -3,7 +3,10 @@
   "biomes": "enderrite:end_wilds",
   "features": [
     "enderrite:choruswood_small_placed",
-    "enderrite:choruswood_placed"
+    "enderrite:choruswood_placed",
+    "enderrite:end_wilds_grass_placed",
+    "enderrite:end_wilds_chorus_roots_placed",
+    "enderrite:end_wilds_end_spore_placed"
   ],
   "step": "vegetal_decoration"
 }
