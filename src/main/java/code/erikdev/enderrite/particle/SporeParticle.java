@@ -35,11 +35,8 @@ public class SporeParticle extends SingleQuadParticle {
         this.yd = 0.01D + this.random.nextDouble() * 0.025D;
         this.zd = (this.random.nextDouble() - 0.5D) * 0.015D;
 
-        this.setColor(
-                0.65F,
-                1.0F,
-                0.75F
-        );
+        // Keep the particle's texture colors unchanged; a green tint made the flame mismatch the torch.
+        this.setColor(1.0F, 1.0F, 1.0F);
 
         this.setAlpha(0.85F);
     }
