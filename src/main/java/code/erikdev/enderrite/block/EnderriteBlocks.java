@@ -156,14 +156,40 @@ public class EnderriteBlocks {
                     )
             );
 
+    public static final DeferredBlock<Block> SPORE_TORCH = BLOCKS.registerBlock(
+            "spore_torch",
+            properties -> new SporeTorchBlock(
+                    properties
+                            .lightLevel(state -> 14)
+                            .noCollision()
+                            .instabreak()
+                            .sound(SoundType.WOOD)
+            )
+    );
+
+    public static final DeferredBlock<Block> SPORE_WALL_TORCH = BLOCKS.registerBlock(
+            "spore_wall_torch",
+            properties -> new SporeWallTorchBlock(
+                    properties
+                            .lightLevel(state -> 14)
+                            .noCollision()
+                            .instabreak()
+                            .sound(SoundType.WOOD)
+            )
+    );
+
     public static final DeferredBlock<Block> GRASS =
             registerBlock("grass", properties -> new ShortDryGrassBlock(properties.sound(SoundType.GRASS).noCollision()));
 
     public static final DeferredBlock<Block> END_SPORE =
-            registerBlock("end_spore", properties -> new ShortDryGrassBlock(properties.sound(SoundType.GRASS).noCollision()));
+            registerBlock("end_spore", properties -> new EndSporeBlock(
+                    properties.lightLevel(state -> 6).sound(SoundType.GRASS).noCollision()
+            ));
 
     public static final DeferredBlock<Block> CHORUS_ROOTS =
-            registerBlock("chorus_roots", properties -> new ShortDryGrassBlock(properties.sound(SoundType.GRASS).noCollision()));
+            registerBlock("chorus_roots", properties -> new ChorusRootsBlock(
+                    properties.lightLevel(state -> 6).sound(SoundType.GRASS).noCollision()
+            ));
 
 
     public static final DeferredBlock<Block> CHORUS_SAPLING =

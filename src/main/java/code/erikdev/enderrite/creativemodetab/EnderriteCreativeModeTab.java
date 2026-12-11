@@ -48,6 +48,7 @@ public class EnderriteCreativeModeTab {
                         output.accept(EnderriteBlocks.CHORUS_ROOTS);
                         output.accept(EnderriteBlocks.END_SPORE);
                         output.accept(EnderriteBlocks.SPORE_LANTERN);
+                        output.accept(EnderriteItems.SPORE_TORCH);
 
                         output.accept(EnderriteBlocks.ENDERRITE_ORE);
 

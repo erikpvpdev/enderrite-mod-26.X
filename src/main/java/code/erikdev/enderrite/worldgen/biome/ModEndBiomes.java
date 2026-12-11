@@ -1,7 +1,7 @@
 package code.erikdev.enderrite.worldgen.biome;
 
+import code.erikdev.enderrite.particle.EnderriteParticles;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.attribute.AmbientParticle;
 import net.minecraft.world.attribute.EnvironmentAttributes;
@@ -25,7 +25,10 @@ public class ModEndBiomes {
                 .mobSpawnSettings(mobBuilder.build())
                 .generationSettings(builder.build())
                 .specialEffects(new BiomeSpecialEffects.Builder().waterColor(0xabab11).build())
-                .setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(ParticleTypes.END_ROD, 0.005f))
+                .setAttribute(
+                        EnvironmentAttributes.AMBIENT_PARTICLES,
+                        AmbientParticle.of(EnderriteParticles.END_WILD_PARTICLE.get(), 0.006f)
+                )
                 .build();
     }
 }

@@ -1,6 +1,8 @@
 package code.erikdev.enderrite;
 
 import code.erikdev.enderrite.particle.EnderriteParticles;
+import code.erikdev.enderrite.particle.EndSporeParticle;
+import code.erikdev.enderrite.particle.EndWildParticle;
 import code.erikdev.enderrite.particle.SporeParticle;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
@@ -39,6 +41,14 @@ public class EnderriteModClient {
         event.registerSpriteSet(
                 EnderriteParticles.SPORE_PARTICLE.get(),
                 SporeParticle.Provider::new
+        );
+        event.registerSpriteSet(
+                EnderriteParticles.END_SPORE_PARTICLE.get(),
+                EndSporeParticle.Provider::new
+        );
+        event.registerSpriteSet(
+                EnderriteParticles.END_WILD_PARTICLE.get(),
+                EndWildParticle.Provider::new
         );
     }
 }

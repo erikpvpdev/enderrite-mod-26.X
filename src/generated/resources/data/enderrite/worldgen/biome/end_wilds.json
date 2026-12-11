@@ -22,9 +22,9 @@
     "minecraft:visual/ambient_particles": [
       {
         "particle": {
-          "type": "minecraft:end_rod"
+          "type": "enderrite:end_wild_particle"
         },
-        "probability": 0.005
+        "probability": 0.006
       }
     ]
   },

@@ -53,6 +53,18 @@ public class EnderriteModelProvider extends ModelProvider {
         blockModels.createLantern(
                 EnderriteBlocks.SPORE_LANTERN.get()
         );
+        itemModels.generateFlatItem(
+                EnderriteBlocks.SPORE_LANTERN.asItem(),
+                ModelTemplates.FLAT_ITEM
+        );
+        blockModels.createNormalTorch(
+                EnderriteBlocks.SPORE_TORCH.get(),
+                EnderriteBlocks.SPORE_WALL_TORCH.get()
+        );
+        itemModels.generateFlatItem(
+                EnderriteItems.SPORE_TORCH.get(),
+                ModelTemplates.FLAT_ITEM
+        );
 
         blockModels.createTrivialBlock(
                 EnderriteBlocks.END_GRASS.get(),
@@ -104,7 +116,8 @@ public class EnderriteModelProvider extends ModelProvider {
         itemModels.generateFlatItem(
                 EnderriteBlocks.END_SPORE.asItem(),
                 ModelTemplates.FLAT_ITEM
-        );blockModels.createCrossBlock(
+        );
+        blockModels.createCrossBlock(
                 EnderriteBlocks.CHORUS_ROOTS.get(),
                 BlockModelGenerators.PlantType.NOT_TINTED
         );

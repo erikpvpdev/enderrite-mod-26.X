@@ -21,4 +21,16 @@ public class EnderriteParticles {
                     "spore_particle",
                     () -> new SimpleParticleType(false)
             );
+
+    public static final Supplier<SimpleParticleType> END_SPORE_PARTICLE =
+            PARTICLE_TYPES.register(
+                    "end_spore_particle",
+                    () -> new SimpleParticleType(false)
+            );
+
+    public static final Supplier<SimpleParticleType> END_WILD_PARTICLE =
+            PARTICLE_TYPES.register(
+                    "end_wild_particle",
+                    () -> new SimpleParticleType(false)
+            );
 }

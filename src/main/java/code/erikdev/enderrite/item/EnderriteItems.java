@@ -1,7 +1,9 @@
 package code.erikdev.enderrite.item;
 
 import code.erikdev.enderrite.EnderriteMod;
+import code.erikdev.enderrite.block.EnderriteBlocks;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -17,6 +19,15 @@ public class EnderriteItems {
 
     public static final DeferredItem<Item> ENDERRITE = ITEMS.registerSimpleItem("enderrite_ingot");
     public static final DeferredItem<Item> RAW_ENDERRITE = ITEMS.registerSimpleItem("raw_enderrite");
+    public static final DeferredItem<Item> SPORE_TORCH = ITEMS.registerItem(
+            "spore_torch",
+            properties -> new StandingAndWallBlockItem(
+                    EnderriteBlocks.SPORE_TORCH.get(),
+                    EnderriteBlocks.SPORE_WALL_TORCH.get(),
+                    Direction.DOWN,
+                    properties.useBlockDescriptionPrefix()
+            )
+    );
 
     public static final DeferredItem<Item> ENDERRITE_SWORD = ITEMS.registerItem("enderrite_sword",
             properties -> new Item(properties.sword(ModToolTiers.ENDERRITE, 5, -2.4f)));

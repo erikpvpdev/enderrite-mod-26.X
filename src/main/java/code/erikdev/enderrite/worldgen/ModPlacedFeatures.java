@@ -34,7 +34,7 @@ public class ModPlacedFeatures {
         var configuredFeatures = context.lookup(Registries.FEATURE);
 
         register(context, END_AZURITE_ORE_PLACED_KEY, configuredFeatures.getOrThrow(ModFeatures.END_AZURITE_ORE_KEY),
-                OrePlacements.rareOrePlacement(10,
+                OrePlacements.rareOrePlacement(8,
                         HeightRangePlacement.triangle(VerticalAnchor.absolute(0), VerticalAnchor.absolute(80))));
 
         register(
