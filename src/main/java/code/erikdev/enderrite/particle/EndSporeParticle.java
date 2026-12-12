@@ -30,9 +30,9 @@ public class EndSporeParticle extends SingleQuadParticle {
         this.friction = 0.97F;
         this.hasPhysics = true;
         this.lifetime = 45 + this.random.nextInt(20);
-        this.quadSize = 0.035F + this.random.nextFloat() * 0.035F;
-        this.setColor(0.82F, 0.72F, 1.0F);
-        this.setAlpha(0.8F);
+        this.quadSize = 0.07F + this.random.nextFloat() * 0.05F;
+        this.setColor(1.0F, 1.0F, 1.0F);
+        this.setAlpha(0.95F);
     }
 
     @Override
@@ -44,6 +44,11 @@ public class EndSporeParticle extends SingleQuadParticle {
     @Override
     protected Layer getLayer() {
         return Layer.TRANSLUCENT;
+    }
+
+
+    public int getLightColor(float partialTick) {
+        return 0xF000F0;
     }
 
     public static class Provider implements ParticleProvider<SimpleParticleType> {

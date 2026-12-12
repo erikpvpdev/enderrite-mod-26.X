@@ -2,6 +2,7 @@ package code.erikdev.enderrite;
 
 import code.erikdev.enderrite.block.EnderriteBlocks;
 import code.erikdev.enderrite.creativemodetab.EnderriteCreativeModeTab;
+import code.erikdev.enderrite.entity.ModEntities;
 import code.erikdev.enderrite.item.EnderriteItems;
 import code.erikdev.enderrite.particle.EnderriteParticles;
 import code.erikdev.enderrite.worldgen.biome.ModBiomes;
@@ -33,10 +34,13 @@ public class EnderriteMod {
     public EnderriteMod(IEventBus modEventBus, ModContainer modContainer) {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(ModEntities::registerAttributes);
+        modEventBus.addListener(ModEntities::registerSpawnPlacements);
         NeoForge.EVENT_BUS.register(this);
 
         EnderriteItems.register(modEventBus);
         EnderriteBlocks.register(modEventBus);
+        ModEntities.register(modEventBus);
 
         EnderriteCreativeModeTab.register(modEventBus);
         EnderriteParticles.PARTICLE_TYPES.register(modEventBus);

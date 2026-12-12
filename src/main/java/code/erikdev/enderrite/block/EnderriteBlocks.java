@@ -51,6 +51,25 @@ public class EnderriteBlocks {
             properties -> new Block(properties.strength(3f)
                     .requiresCorrectToolForDrops().sound(SoundType.STONE)));
 
+    public static final DeferredBlock<Block> END_SLUDGE = registerBlock("end_sludge",
+            properties -> new Block(properties.strength(0.8F)
+                    .requiresCorrectToolForDrops().sound(SoundType.MUD)));
+    public static final DeferredBlock<Block> END_SLUDGE_BRICKS = registerBlock("end_sludge_bricks",
+            properties -> new Block(properties.strength(2.0F)
+                    .requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> PACKED_END_SLUDGE = registerBlock("packed_end_sludge",
+            properties -> new Block(properties.strength(1.5F)
+                    .requiresCorrectToolForDrops().sound(SoundType.PACKED_MUD)));
+    public static final DeferredBlock<Block> END_SLUDGE_BRICK_STAIRS = registerBlock("end_sludge_brick_stairs",
+            properties -> new StairBlock(END_SLUDGE_BRICKS.get().defaultBlockState(), properties
+                    .strength(2.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> END_SLUDGE_BRICK_SLAB = registerBlock("end_sludge_brick_slab",
+            properties -> new SlabBlock(properties.strength(2.0F)
+                    .requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> END_SLUDGE_BRICK_WALL = registerBlock("end_sludge_brick_wall",
+            properties -> new WallBlock(properties.strength(2.0F)
+                    .requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
     public static final DeferredBlock<Block> END_STONE_PILLARS = registerBlock("end_stone_pillar",
             properties -> new RotatedPillarBlock(properties.strength(3f)
                     .requiresCorrectToolForDrops().sound(SoundType.STONE)));
@@ -183,12 +202,12 @@ public class EnderriteBlocks {
 
     public static final DeferredBlock<Block> END_SPORE =
             registerBlock("end_spore", properties -> new EndSporeBlock(
-                    properties.lightLevel(state -> 6).sound(SoundType.GRASS).noCollision()
+                    properties.lightLevel(state -> 14).sound(SoundType.GRASS).noCollision()
             ));
 
     public static final DeferredBlock<Block> CHORUS_ROOTS =
             registerBlock("chorus_roots", properties -> new ChorusRootsBlock(
-                    properties.lightLevel(state -> 6).sound(SoundType.GRASS).noCollision()
+                    properties.lightLevel(state -> 8).sound(SoundType.GRASS).noCollision()
             ));
 
 

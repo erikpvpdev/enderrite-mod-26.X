@@ -34,6 +34,12 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(EnderriteBlocks.ENDERRITE_BLOCK.get());
         dropSelf(EnderriteBlocks.RAW_ENDERRITE_BLOCK.get());
         dropSelf(EnderriteBlocks.LIBRARIAN_TOME.get());
+        dropSelf(EnderriteBlocks.END_SLUDGE.get());
+        dropSelf(EnderriteBlocks.END_SLUDGE_BRICKS.get());
+        dropSelf(EnderriteBlocks.PACKED_END_SLUDGE.get());
+        dropSelf(EnderriteBlocks.END_SLUDGE_BRICK_STAIRS.get());
+        add(EnderriteBlocks.END_SLUDGE_BRICK_SLAB.get(), this::createSlabItemTable);
+        dropSelf(EnderriteBlocks.END_SLUDGE_BRICK_WALL.get());
         dropSelf(EnderriteBlocks.CHORUS_PLANKS.get());
         dropSelf(EnderriteBlocks.CHORUS_LOG.get());
         dropSelf(EnderriteBlocks.CHORUS_WOOD.get());

@@ -3,7 +3,12 @@ package code.erikdev.enderrite;
 import code.erikdev.enderrite.particle.EnderriteParticles;
 import code.erikdev.enderrite.particle.EndSporeParticle;
 import code.erikdev.enderrite.particle.EndWildParticle;
+import code.erikdev.enderrite.particle.EndWildGlintParticle;
 import code.erikdev.enderrite.particle.SporeParticle;
+import code.erikdev.enderrite.entity.ModEntities;
+import code.erikdev.enderrite.entity.client.EndZombieModel;
+import code.erikdev.enderrite.entity.client.EndZombieRenderer;
+import code.erikdev.enderrite.entity.client.ModModelLayerLocations;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -12,6 +17,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
@@ -50,5 +56,19 @@ public class EnderriteModClient {
                 EnderriteParticles.END_WILD_PARTICLE.get(),
                 EndWildParticle.Provider::new
         );
+        event.registerSpriteSet(
+                EnderriteParticles.END_WILD_GLINT_PARTICLE.get(),
+                EndWildGlintParticle.Provider::new
+        );
+    }
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.END_ZOMBIE.get(), EndZombieRenderer::new);
+    }
+
+
+    @SubscribeEvent
+    public static void registerEndZombieLayer(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(ModModelLayerLocations.END_ZOMBIE, EndZombieModel::createBodyLayer);
     }
 }

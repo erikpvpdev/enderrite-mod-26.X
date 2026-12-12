@@ -33,4 +33,10 @@ public class EnderriteParticles {
                     "end_wild_particle",
                     () -> new SimpleParticleType(false)
             );
+
+    public static final Supplier<SimpleParticleType> END_WILD_GLINT_PARTICLE =
+            PARTICLE_TYPES.register(
+                    "end_wild_glint_particle",
+                    () -> new SimpleParticleType(false)
+            );
 }

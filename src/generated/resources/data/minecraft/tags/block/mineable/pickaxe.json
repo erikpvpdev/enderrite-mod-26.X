@@ -5,6 +5,11 @@
     "enderrite:enderrite_ore",
     "enderrite:cracked_end_stone_bricks",
     "enderrite:end_stone_pillar",
-    "enderrite:end_grass"
+    "enderrite:end_grass",
+    "enderrite:end_sludge_bricks",
+    "enderrite:packed_end_sludge",
+    "enderrite:end_sludge_brick_stairs",
+    "enderrite:end_sludge_brick_slab",
+    "enderrite:end_sludge_brick_wall"
   ]
 }

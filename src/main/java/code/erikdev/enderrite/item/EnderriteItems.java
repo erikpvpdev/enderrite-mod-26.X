@@ -2,6 +2,7 @@ package code.erikdev.enderrite.item;
 
 import code.erikdev.enderrite.EnderriteMod;
 import code.erikdev.enderrite.block.EnderriteBlocks;
+import code.erikdev.enderrite.entity.ModEntities;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
@@ -19,6 +20,10 @@ public class EnderriteItems {
 
     public static final DeferredItem<Item> ENDERRITE = ITEMS.registerSimpleItem("enderrite_ingot");
     public static final DeferredItem<Item> RAW_ENDERRITE = ITEMS.registerSimpleItem("raw_enderrite");
+    public static final DeferredItem<SpawnEggItem> END_ZOMBIE_SPAWN_EGG = ITEMS.registerItem(
+            "end_zombie_spawn_egg",
+            properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.END_ZOMBIE.get()))
+    );
     public static final DeferredItem<Item> SPORE_TORCH = ITEMS.registerItem(
             "spore_torch",
             properties -> new StandingAndWallBlockItem(

@@ -22,6 +22,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.DIRT)
                 .add(
                         EnderriteBlocks.getRK(EnderriteBlocks.END_GRASS.get()),
+                        EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE.get()),
                         EnderriteBlocks.getRK(Blocks.END_STONE)
                 );
 
@@ -31,7 +32,15 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(EnderriteBlocks.getRK(EnderriteBlocks.ENDERRITE_ORE.get()))
                 .add(EnderriteBlocks.getRK(EnderriteBlocks.CRACKED_END_STONE_BRICKS.get()))
                 .add(EnderriteBlocks.getRK(EnderriteBlocks.END_STONE_PILLARS.get()))
-                .add(EnderriteBlocks.getRK(EnderriteBlocks.END_GRASS.get()));
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.END_GRASS.get()))
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE_BRICKS.get()))
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.PACKED_END_SLUDGE.get()))
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE_BRICK_STAIRS.get()))
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE_BRICK_SLAB.get()))
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE_BRICK_WALL.get()));
+
+        tag(BlockTags.MINEABLE_WITH_SHOVEL)
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE.get()));
 
 
         tag(BlockTags.NEEDS_DIAMOND_TOOL)
@@ -48,9 +57,13 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(EnderriteBlocks.STRIPPED_CHORUS_LOG.key())
                 .add(EnderriteBlocks.STRIPPED_CHORUS_WOOD.key());
         tag(BlockTags.STAIRS)
-                .add(EnderriteBlocks.getRK(EnderriteBlocks.CHORUS_STAIRS.get()));
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.CHORUS_STAIRS.get()))
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE_BRICK_STAIRS.get()));
         tag(BlockTags.SLABS)
-                .add(EnderriteBlocks.getRK(EnderriteBlocks.CHORUS_SLAB.get()));
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.CHORUS_SLAB.get()))
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE_BRICK_SLAB.get()));
+        tag(BlockTags.WALLS)
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE_BRICK_WALL.get()));
         tag(BlockTags.PRESSURE_PLATES)
                 .add(EnderriteBlocks.getRK(EnderriteBlocks.CHORUS_PRESSURE_PLATE.get()));
         tag(BlockTags.BUTTONS)

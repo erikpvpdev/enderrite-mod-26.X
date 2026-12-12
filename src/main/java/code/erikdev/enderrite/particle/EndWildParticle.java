@@ -1,5 +1,7 @@
 package code.erikdev.enderrite.particle;
 
+import code.erikdev.enderrite.worldgen.biome.ModBiomes;
+import net.minecraft.core.BlockPos;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
@@ -58,6 +60,25 @@ public class EndWildParticle extends SingleQuadParticle {
                 double zd,
                 RandomSource random
         ) {
+            if (level.getBiome(BlockPos.containing(x, y, z)).is(ModBiomes.END_WILDS)
+                    && random.nextFloat() < 0.45F) {
+                double sparkleX = x + (random.nextDouble() - 0.5D) * 0.6D;
+                double sparkleY = y + (random.nextDouble() - 0.5D) * 0.4D;
+                double sparkleZ = z + (random.nextDouble() - 0.5D) * 0.6D;
+                double sparkleXd = (random.nextDouble() - 0.5D) * 0.003D;
+                double sparkleYd = 0.001D + random.nextDouble() * 0.002D;
+                double sparkleZd = (random.nextDouble() - 0.5D) * 0.003D;
+                level.addParticle(
+                        EnderriteParticles.END_WILD_GLINT_PARTICLE.get(),
+                        sparkleX,
+                        sparkleY,
+                        sparkleZ,
+                        sparkleXd,
+                        sparkleYd,
+                        sparkleZd
+                );
+            }
+
             return new EndWildParticle(level, x, y, z, this.sprites);
         }
     }

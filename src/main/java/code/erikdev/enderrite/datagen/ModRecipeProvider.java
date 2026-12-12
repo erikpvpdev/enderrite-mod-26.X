@@ -171,6 +171,34 @@ public class ModRecipeProvider extends RecipeProvider {
                 .group("CHORUS").save(output);
         slab(RecipeCategory.BUILDING_BLOCKS, EnderriteBlocks.CHORUS_SLAB.get(), EnderriteBlocks.CHORUS_PLANKS.get());
 
+        shaped(RecipeCategory.BUILDING_BLOCKS, EnderriteBlocks.END_SLUDGE_BRICKS.get(), 4)
+                .pattern("##")
+                .pattern("##")
+                .define('#', EnderriteBlocks.END_SLUDGE.get())
+                .unlockedBy(getHasName(EnderriteBlocks.END_SLUDGE.get()), has(EnderriteBlocks.END_SLUDGE))
+                .group("END_SLUDGE")
+                .save(output);
+        shaped(RecipeCategory.BUILDING_BLOCKS, EnderriteBlocks.PACKED_END_SLUDGE.get())
+                .pattern("###")
+                .pattern("###")
+                .pattern("###")
+                .define('#', EnderriteBlocks.END_SLUDGE.get())
+                .unlockedBy(getHasName(EnderriteBlocks.END_SLUDGE.get()), has(EnderriteBlocks.END_SLUDGE))
+                .group("END_SLUDGE")
+                .save(output);
+        stairBuilder(EnderriteBlocks.END_SLUDGE_BRICK_STAIRS.get(), Ingredient.of(EnderriteBlocks.END_SLUDGE_BRICKS.get()))
+                .unlockedBy(getHasName(EnderriteBlocks.END_SLUDGE_BRICKS.get()), has(EnderriteBlocks.END_SLUDGE_BRICKS))
+                .group("END_SLUDGE")
+                .save(output);
+        slab(RecipeCategory.BUILDING_BLOCKS, EnderriteBlocks.END_SLUDGE_BRICK_SLAB.get(), EnderriteBlocks.END_SLUDGE_BRICKS.get());
+        shaped(RecipeCategory.BUILDING_BLOCKS, EnderriteBlocks.END_SLUDGE_BRICK_WALL.get(), 6)
+                .pattern("###")
+                .pattern("###")
+                .define('#', EnderriteBlocks.END_SLUDGE_BRICKS.get())
+                .unlockedBy(getHasName(EnderriteBlocks.END_SLUDGE_BRICKS.get()), has(EnderriteBlocks.END_SLUDGE_BRICKS))
+                .group("END_SLUDGE")
+                .save(output);
+
         buttonBuilder(EnderriteBlocks.CHORUS_BUTTON.get(), Ingredient.of(EnderriteBlocks.CHORUS_PLANKS.get()))
                 .unlockedBy(getHasName(EnderriteBlocks.CHORUS_PLANKS.get()), has(EnderriteBlocks.CHORUS_PLANKS))
                 .group("CHORUS").save(output);

@@ -1,7 +1,9 @@
 {
   "itemGroup.enderrite": "§5Enderrite Mod Tab",
+  "entity.enderrite.end_zombie": "End Zombie",
   "item.enderrite.enderrite_ingot": "Enderrite Ingot",
   "item.enderrite.raw_enderrite": "Raw Enderrite",
+  "item.enderrite.end_zombie_spawn_egg": "End Zombie Spawn Egg",
   "item.enderrite.enderrite_sword": "Enderrite Sword",
   "item.enderrite.enderrite_pickaxe": "Enderrite Pickaxe",
   "item.enderrite.enderrite_axe": "Enderrite Axe",
@@ -32,6 +34,12 @@
   "block.enderrite.chorus_button": "Chorus Button",
   "block.enderrite.chorus_pressure_plate": "Chorus Pressure Plate",
   "block.enderrite.cracked_end_stone_bricks": "Cracked End Stone Bricks",
+  "block.enderrite.end_sludge": "End Sludge",
+  "block.enderrite.end_sludge_bricks": "End Sludge Bricks",
+  "block.enderrite.packed_end_sludge": "Packed End Sludge",
+  "block.enderrite.end_sludge_brick_stairs": "End Sludge Brick Stairs",
+  "block.enderrite.end_sludge_brick_slab": "End Sludge Brick Slab",
+  "block.enderrite.end_sludge_brick_wall": "End Sludge Brick Wall",
   "block.enderrite.end_stone_pillar": "End Stone Pillars",
   "block.enderrite.end_grass": "End Grass",
   "block.enderrite.grass": "Wild Grass",
@@ -39,6 +47,9 @@
   "block.enderrite.chorus_roots": "Chorus Roots",
   "block.enderrite.spore_lantern": "Spore Lantern",
   "block.enderrite.spore_torch": "Spore Torch",
+  "block.enderrite.chorus_leaves": "Chorus Leaves",
+
+  "entity.enderrite.end_zombie": "End Zombie",
 
   "enderrite.configuration.title": "Enderrite Mod Configs",
   "enderrite.configuration.section.enderrite.common.toml": "Enderrite Mod Configs",

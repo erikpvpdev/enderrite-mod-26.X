@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_end_sludge_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "enderrite:end_sludge_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "enderrite:end_sludge_brick_wall"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_end_sludge_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "enderrite:end_sludge_brick_wall"
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 package code.erikdev.enderrite.worldgen.biome;
 
 import code.erikdev.enderrite.particle.EnderriteParticles;
+import code.erikdev.enderrite.entity.ModEntities;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.attribute.AmbientParticle;
@@ -17,6 +18,7 @@ public class ModEndBiomes {
     public static Biome endWilds(HolderGetter<PlacedFeature> placedFeatures, HolderGetter<WorldCarver> worldCarvers) {
         MobSpawnSettings.Builder mobBuilder = new MobSpawnSettings.Builder();
         mobBuilder.addSpawn(EntityTypes.ENDERMAN, 15, UniformInt.of(1, 3));
+        mobBuilder.addSpawn(ModEntities.END_ZOMBIE.get(), 8, UniformInt.of(1, 2));
 
         BiomeGenerationSettings.Builder builder = new BiomeGenerationSettings.Builder(placedFeatures, worldCarvers);
 

@@ -32,6 +32,12 @@ public class EnderriteModelProvider extends ModelProvider {
         blockModels.createTrivialCube(EnderriteBlocks.ENDERRITE_ORE.get());
         blockModels.createTrivialCube(EnderriteBlocks.LIBRARIAN_TOME.get());
         blockModels.createTrivialCube(EnderriteBlocks.CRACKED_END_STONE_BRICKS.get());
+        blockModels.createTrivialCube(EnderriteBlocks.END_SLUDGE.get());
+        blockModels.createTrivialCube(EnderriteBlocks.PACKED_END_SLUDGE.get());
+        blockModels.family(EnderriteBlocks.END_SLUDGE_BRICKS.get())
+                .stairs(EnderriteBlocks.END_SLUDGE_BRICK_STAIRS.get())
+                .slab(EnderriteBlocks.END_SLUDGE_BRICK_SLAB.get())
+                .wall(EnderriteBlocks.END_SLUDGE_BRICK_WALL.get());
         blockModels.createRotatedPillarWithHorizontalVariant(
                 EnderriteBlocks.END_STONE_PILLARS.get(),
                 TexturedModel.COLUMN_ALT,
@@ -53,17 +59,9 @@ public class EnderriteModelProvider extends ModelProvider {
         blockModels.createLantern(
                 EnderriteBlocks.SPORE_LANTERN.get()
         );
-        itemModels.generateFlatItem(
-                EnderriteBlocks.SPORE_LANTERN.asItem(),
-                ModelTemplates.FLAT_ITEM
-        );
         blockModels.createNormalTorch(
                 EnderriteBlocks.SPORE_TORCH.get(),
                 EnderriteBlocks.SPORE_WALL_TORCH.get()
-        );
-        itemModels.generateFlatItem(
-                EnderriteItems.SPORE_TORCH.get(),
-                ModelTemplates.FLAT_ITEM
         );
 
         blockModels.createTrivialBlock(

@@ -24,6 +24,7 @@ public class EnderriteCreativeModeTab {
                     .displayItems((itemDisplayParameters, output) -> {
                         output.accept(EnderriteItems.ENDERRITE);
                         output.accept(EnderriteItems.RAW_ENDERRITE);
+                        output.accept(EnderriteItems.END_ZOMBIE_SPAWN_EGG);
                         output.accept(EnderriteBlocks.ENDERRITE_BLOCK);
                         output.accept(EnderriteBlocks.RAW_ENDERRITE_BLOCK);
                         output.accept(EnderriteBlocks.LIBRARIAN_TOME);
@@ -42,6 +43,12 @@ public class EnderriteCreativeModeTab {
                         output.accept(EnderriteBlocks.CHORUS_DOOR);
                         output.accept(EnderriteBlocks.CHORUS_TRAPDOOR);
                         output.accept(EnderriteBlocks.CRACKED_END_STONE_BRICKS);
+                        output.accept(EnderriteBlocks.END_SLUDGE);
+                        output.accept(EnderriteBlocks.END_SLUDGE_BRICKS);
+                        output.accept(EnderriteBlocks.PACKED_END_SLUDGE);
+                        output.accept(EnderriteBlocks.END_SLUDGE_BRICK_STAIRS);
+                        output.accept(EnderriteBlocks.END_SLUDGE_BRICK_SLAB);
+                        output.accept(EnderriteBlocks.END_SLUDGE_BRICK_WALL);
                         output.accept(EnderriteBlocks.END_STONE_PILLARS);
                         output.accept(EnderriteBlocks.END_GRASS);
                         output.accept(EnderriteBlocks.GRASS);

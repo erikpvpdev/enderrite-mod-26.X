@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "END_SLUDGE",
+  "key": {
+    "#": "enderrite:end_sludge"
+  },
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "result": {
+    "id": "enderrite:packed_end_sludge"
+  }
+}

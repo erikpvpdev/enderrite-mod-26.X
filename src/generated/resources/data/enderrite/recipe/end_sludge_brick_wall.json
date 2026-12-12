@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "END_SLUDGE",
+  "key": {
+    "#": "enderrite:end_sludge_bricks"
+  },
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "enderrite:end_sludge_brick_wall"
+  }
+}
