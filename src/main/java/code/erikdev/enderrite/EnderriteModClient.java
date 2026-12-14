@@ -1,14 +1,12 @@
 package code.erikdev.enderrite;
 
+import code.erikdev.enderrite.entity.client.*;
 import code.erikdev.enderrite.particle.EnderriteParticles;
 import code.erikdev.enderrite.particle.EndSporeParticle;
 import code.erikdev.enderrite.particle.EndWildParticle;
 import code.erikdev.enderrite.particle.EndWildGlintParticle;
 import code.erikdev.enderrite.particle.SporeParticle;
 import code.erikdev.enderrite.entity.ModEntities;
-import code.erikdev.enderrite.entity.client.EndZombieModel;
-import code.erikdev.enderrite.entity.client.EndZombieRenderer;
-import code.erikdev.enderrite.entity.client.ModModelLayerLocations;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -64,11 +62,13 @@ public class EnderriteModClient {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.END_ZOMBIE.get(), EndZombieRenderer::new);
+        event.registerEntityRenderer(ModEntities.END_BRUTE.get(), EndBruteRenderer::new);
     }
 
 
     @SubscribeEvent
     public static void registerEndZombieLayer(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ModModelLayerLocations.END_ZOMBIE, EndZombieModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayerLocations.END_BRUTE, EndBruteModel::createBodyLayer);
     }
 }

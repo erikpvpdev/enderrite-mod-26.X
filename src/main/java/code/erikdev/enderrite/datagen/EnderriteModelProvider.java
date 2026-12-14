@@ -28,6 +28,7 @@ public class EnderriteModelProvider extends ModelProvider {
         itemModels.generateFlatItem(EnderriteItems.RAW_ENDERRITE.get(), ModelTemplates.FLAT_ITEM);
 
         blockModels.createTrivialCube(EnderriteBlocks.ENDERRITE_BLOCK.get());
+        blockModels.createTrivialCube(EnderriteBlocks.CHISELED_END_STONE_BRICKS.get());
         blockModels.createTrivialCube(EnderriteBlocks.RAW_ENDERRITE_BLOCK.get());
         blockModels.createTrivialCube(EnderriteBlocks.ENDERRITE_ORE.get());
         blockModels.createTrivialCube(EnderriteBlocks.LIBRARIAN_TOME.get());

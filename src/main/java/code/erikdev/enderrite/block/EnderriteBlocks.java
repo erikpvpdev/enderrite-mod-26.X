@@ -58,6 +58,10 @@ public class EnderriteBlocks {
             properties -> new Block(properties.strength(3f)
                     .requiresCorrectToolForDrops().sound(SoundType.STONE)));
 
+    public static final DeferredBlock<Block> CHISELED_END_STONE_BRICKS = registerBlock("chiseled_end_stone_bricks",
+            properties -> new Block(properties.strength(3f)
+                    .requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
     public static final DeferredBlock<Block> END_SLUDGE = registerBlock("end_sludge",
             properties -> new Block(properties.strength(0.8F)
                     .requiresCorrectToolForDrops().sound(SoundType.MUD)));

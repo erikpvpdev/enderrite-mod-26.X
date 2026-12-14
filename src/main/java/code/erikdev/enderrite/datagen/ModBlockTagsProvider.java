@@ -38,7 +38,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(EnderriteBlocks.getRK(EnderriteBlocks.PACKED_END_SLUDGE.get()))
                 .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE_BRICK_STAIRS.get()))
                 .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE_BRICK_SLAB.get()))
-                .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE_BRICK_WALL.get()));
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE_BRICK_WALL.get()))
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.CHISELED_END_STONE_BRICKS.get()));
 
         tag(BlockTags.MINEABLE_WITH_SHOVEL)
                 .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE.get()))

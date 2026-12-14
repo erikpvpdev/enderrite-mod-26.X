@@ -1,6 +1,7 @@
 package code.erikdev.enderrite.entity;
 
 import code.erikdev.enderrite.EnderriteMod;
+import code.erikdev.enderrite.entity.custom.EndBruteEntity;
 import code.erikdev.enderrite.entity.custom.EndZombieEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -24,6 +25,14 @@ public final class ModEntities {
                     builder -> builder.sized(0.6F, 1.95F).clientTrackingRange(8)
             );
 
+    public static final DeferredHolder<EntityType<?>, EntityType<EndBruteEntity>> END_BRUTE =
+            ENTITY_TYPES.registerEntityType(
+                    "end_brute",
+                    EndBruteEntity::new,
+                    MobCategory.MONSTER,
+                    builder -> builder.sized(0.6F, 1.95F).clientTrackingRange(8)
+            );
+
     private ModEntities() {
     }
 
@@ -33,11 +42,19 @@ public final class ModEntities {
 
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(END_ZOMBIE.get(), EndZombieEntity.createAttributes().build());
+        event.put(END_BRUTE.get(), EndBruteEntity.createAttributes().build());
     }
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
         event.register(
                 END_ZOMBIE.get(),
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(type, level, reason, pos, random),
+                RegisterSpawnPlacementsEvent.Operation.OR
+        );
+        event.register(
+                END_BRUTE.get(),
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(type, level, reason, pos, random),

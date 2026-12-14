@@ -59,6 +59,7 @@ public class EnderriteCreativeModeTab {
                         output.accept(EnderriteItems.END_TORCH);
 
                         output.accept(EnderriteBlocks.ENDERRITE_ORE);
+                        output.accept(EnderriteBlocks.CHISELED_END_STONE_BRICKS);
 
                         output.accept(EnderriteItems.ENDERRITE_SWORD);
                         output.accept(EnderriteItems.ENDERRITE_PICKAXE);
