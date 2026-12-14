@@ -31,6 +31,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         dropSelf(EnderriteBlocks.END_GRASS.get());
+        dropSelf(EnderriteBlocks.END_SOIL.get());
         dropSelf(EnderriteBlocks.ENDERRITE_BLOCK.get());
         dropSelf(EnderriteBlocks.RAW_ENDERRITE_BLOCK.get());
         dropSelf(EnderriteBlocks.LIBRARIAN_TOME.get());
@@ -43,9 +44,9 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(EnderriteBlocks.CHORUS_PLANKS.get());
         dropSelf(EnderriteBlocks.CHORUS_LOG.get());
         dropSelf(EnderriteBlocks.CHORUS_WOOD.get());
-        dropSelf(EnderriteBlocks.SPORE_LANTERN.get());
-        dropSelf(EnderriteBlocks.SPORE_TORCH.get());
-        dropOther(EnderriteBlocks.SPORE_WALL_TORCH.get(), EnderriteItems.SPORE_TORCH.get());
+        dropSelf(EnderriteBlocks.END_LANTERN.get());
+        dropSelf(EnderriteBlocks.END_TORCH.get());
+        dropOther(EnderriteBlocks.END_WALL_TORCH.get(), EnderriteItems.END_TORCH.get());
         dropSelf(EnderriteBlocks.STRIPPED_CHORUS_LOG.get());
         dropSelf(EnderriteBlocks.STRIPPED_CHORUS_WOOD.get());
         dropSelf(EnderriteBlocks.CHORUS_STAIRS.get());

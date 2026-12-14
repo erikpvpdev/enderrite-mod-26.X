@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
@@ -31,6 +32,12 @@ import java.util.function.Function;
 public class EnderriteBlocks {
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(EnderriteMod.MOD_ID);
+
+    static {
+        BLOCKS.addAlias(Identifier.fromNamespaceAndPath(EnderriteMod.MOD_ID, "spore_lantern"), Identifier.fromNamespaceAndPath(EnderriteMod.MOD_ID, "end_lantern"));
+        BLOCKS.addAlias(Identifier.fromNamespaceAndPath(EnderriteMod.MOD_ID, "spore_torch"), Identifier.fromNamespaceAndPath(EnderriteMod.MOD_ID, "end_torch"));
+        BLOCKS.addAlias(Identifier.fromNamespaceAndPath(EnderriteMod.MOD_ID, "spore_wall_torch"), Identifier.fromNamespaceAndPath(EnderriteMod.MOD_ID, "end_wall_torch"));
+    }
 
     public static final DeferredBlock<Block> ENDERRITE_BLOCK = registerBlock("enderrite_block",
             properties -> new Block(properties.strength(4f)
@@ -163,10 +170,16 @@ public class EnderriteBlocks {
             )
     );
 
-    public static final DeferredBlock<Block> SPORE_LANTERN =
+    public static final DeferredBlock<Block> END_SOIL = registerBlock(
+            "end_soil",
+            properties -> new Block(properties.mapColor(MapColor.COLOR_PURPLE)
+                    .strength(0.6F).sound(SoundType.SOUL_SAND))
+    );
+
+    public static final DeferredBlock<Block> END_LANTERN =
             registerBlock(
-                    "spore_lantern",
-                    properties -> new SporeLanternBlock(
+                    "end_lantern",
+                    properties -> new EndLanternBlock(
                             properties
                                     .strength(3.5F)
                                     .lightLevel(state -> 15)
@@ -175,9 +188,9 @@ public class EnderriteBlocks {
                     )
             );
 
-    public static final DeferredBlock<Block> SPORE_TORCH = BLOCKS.registerBlock(
-            "spore_torch",
-            properties -> new SporeTorchBlock(
+    public static final DeferredBlock<Block> END_TORCH = BLOCKS.registerBlock(
+            "end_torch",
+            properties -> new EndTorchBlock(
                     properties
                             .lightLevel(state -> 14)
                             .noCollision()
@@ -186,9 +199,9 @@ public class EnderriteBlocks {
             )
     );
 
-    public static final DeferredBlock<Block> SPORE_WALL_TORCH = BLOCKS.registerBlock(
-            "spore_wall_torch",
-            properties -> new SporeWallTorchBlock(
+    public static final DeferredBlock<Block> END_WALL_TORCH = BLOCKS.registerBlock(
+            "end_wall_torch",
+            properties -> new EndWallTorchBlock(
                     properties
                             .lightLevel(state -> 14)
                             .noCollision()

@@ -218,7 +218,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy(getHasName(EnderriteBlocks.CHORUS_PLANKS.get()), has(EnderriteBlocks.CHORUS_PLANKS))
                 .group("CHORUS").save(output);
 
-        shaped(RecipeCategory.MISC, EnderriteBlocks.SPORE_LANTERN.get())
+        shaped(RecipeCategory.MISC, EnderriteBlocks.END_LANTERN.get())
                 .pattern(" A ")
                 .pattern("ASA")
                 .pattern(" A ")

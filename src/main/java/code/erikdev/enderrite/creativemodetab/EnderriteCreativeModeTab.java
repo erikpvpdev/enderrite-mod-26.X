@@ -51,11 +51,12 @@ public class EnderriteCreativeModeTab {
                         output.accept(EnderriteBlocks.END_SLUDGE_BRICK_WALL);
                         output.accept(EnderriteBlocks.END_STONE_PILLARS);
                         output.accept(EnderriteBlocks.END_GRASS);
+                        output.accept(EnderriteBlocks.END_SOIL);
                         output.accept(EnderriteBlocks.GRASS);
                         output.accept(EnderriteBlocks.CHORUS_ROOTS);
                         output.accept(EnderriteBlocks.END_SPORE);
-                        output.accept(EnderriteBlocks.SPORE_LANTERN);
-                        output.accept(EnderriteItems.SPORE_TORCH);
+                        output.accept(EnderriteBlocks.END_LANTERN);
+                        output.accept(EnderriteItems.END_TORCH);
 
                         output.accept(EnderriteBlocks.ENDERRITE_ORE);
 

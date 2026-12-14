@@ -5,6 +5,7 @@ import code.erikdev.enderrite.block.EnderriteBlocks;
 import code.erikdev.enderrite.entity.ModEntities;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -18,17 +19,22 @@ public class EnderriteItems {
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(EnderriteMod.MOD_ID);
 
+    static {
+        ITEMS.addAlias(Identifier.fromNamespaceAndPath(EnderriteMod.MOD_ID, "spore_torch"), Identifier.fromNamespaceAndPath(EnderriteMod.MOD_ID, "end_torch"));
+        ITEMS.addAlias(Identifier.fromNamespaceAndPath(EnderriteMod.MOD_ID, "spore_lantern"), Identifier.fromNamespaceAndPath(EnderriteMod.MOD_ID, "end_lantern"));
+    }
+
     public static final DeferredItem<Item> ENDERRITE = ITEMS.registerSimpleItem("enderrite_ingot");
     public static final DeferredItem<Item> RAW_ENDERRITE = ITEMS.registerSimpleItem("raw_enderrite");
     public static final DeferredItem<SpawnEggItem> END_ZOMBIE_SPAWN_EGG = ITEMS.registerItem(
             "end_zombie_spawn_egg",
             properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.END_ZOMBIE.get()))
     );
-    public static final DeferredItem<Item> SPORE_TORCH = ITEMS.registerItem(
-            "spore_torch",
+    public static final DeferredItem<Item> END_TORCH = ITEMS.registerItem(
+            "end_torch",
             properties -> new StandingAndWallBlockItem(
-                    EnderriteBlocks.SPORE_TORCH.get(),
-                    EnderriteBlocks.SPORE_WALL_TORCH.get(),
+                    EnderriteBlocks.END_TORCH.get(),
+                    EnderriteBlocks.END_WALL_TORCH.get(),
                     Direction.DOWN,
                     properties.useBlockDescriptionPrefix()
             )

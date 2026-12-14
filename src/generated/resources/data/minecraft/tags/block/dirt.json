@@ -1,6 +1,7 @@
 {
   "values": [
     "enderrite:end_grass",
+    "enderrite:end_soil",
     "enderrite:end_sludge",
     "minecraft:end_stone"
   ]

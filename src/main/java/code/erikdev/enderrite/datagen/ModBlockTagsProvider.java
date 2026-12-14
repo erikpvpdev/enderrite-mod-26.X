@@ -22,6 +22,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.DIRT)
                 .add(
                         EnderriteBlocks.getRK(EnderriteBlocks.END_GRASS.get()),
+                        EnderriteBlocks.getRK(EnderriteBlocks.END_SOIL.get()),
                         EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE.get()),
                         EnderriteBlocks.getRK(Blocks.END_STONE)
                 );
@@ -40,7 +41,11 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE_BRICK_WALL.get()));
 
         tag(BlockTags.MINEABLE_WITH_SHOVEL)
-                .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE.get()));
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SLUDGE.get()))
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SOIL.get()));
+
+        tag(BlockTags.SOUL_FIRE_BASE_BLOCKS)
+                .add(EnderriteBlocks.getRK(EnderriteBlocks.END_SOIL.get()));
 
 
         tag(BlockTags.NEEDS_DIAMOND_TOOL)

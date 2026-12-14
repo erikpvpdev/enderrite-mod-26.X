@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "enderrite:item/end_zombie_spawn_egg"
+  }
+}

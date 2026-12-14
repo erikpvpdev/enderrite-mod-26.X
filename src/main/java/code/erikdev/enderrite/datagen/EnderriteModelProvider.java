@@ -34,6 +34,7 @@ public class EnderriteModelProvider extends ModelProvider {
         blockModels.createTrivialCube(EnderriteBlocks.CRACKED_END_STONE_BRICKS.get());
         blockModels.createTrivialCube(EnderriteBlocks.END_SLUDGE.get());
         blockModels.createTrivialCube(EnderriteBlocks.PACKED_END_SLUDGE.get());
+        blockModels.createTrivialCube(EnderriteBlocks.END_SOIL.get());
         blockModels.family(EnderriteBlocks.END_SLUDGE_BRICKS.get())
                 .stairs(EnderriteBlocks.END_SLUDGE_BRICK_STAIRS.get())
                 .slab(EnderriteBlocks.END_SLUDGE_BRICK_SLAB.get())
@@ -56,12 +57,10 @@ public class EnderriteModelProvider extends ModelProvider {
                 .door(EnderriteBlocks.CHORUS_DOOR.get())
                 .trapdoor(EnderriteBlocks.CHORUS_TRAPDOOR.get());
 
-        blockModels.createLantern(
-                EnderriteBlocks.SPORE_LANTERN.get()
-        );
+        blockModels.createLantern(EnderriteBlocks.END_LANTERN.get());
         blockModels.createNormalTorch(
-                EnderriteBlocks.SPORE_TORCH.get(),
-                EnderriteBlocks.SPORE_WALL_TORCH.get()
+                EnderriteBlocks.END_TORCH.get(),
+                EnderriteBlocks.END_WALL_TORCH.get()
         );
 
         blockModels.createTrivialBlock(
@@ -147,6 +146,7 @@ public class EnderriteModelProvider extends ModelProvider {
         itemModels.generateFlatItem(EnderriteItems.ENDERRITE_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(EnderriteItems.ENDERRITE_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateSpear(EnderriteItems.ENDERRITE_SPEAR.get());
+        itemModels.generateFlatItem(EnderriteItems.END_ZOMBIE_SPAWN_EGG.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
         itemModels.generateTrimmableArmorSet(EnderriteItems.ENDERRITE_HELMET.get(),EnderriteItems.ENDERRITE_CHESTPLATE.get(), EnderriteItems.ENDERRITE_LEGGINGS.get(), EnderriteItems.ENDERRITE_BOOTS.get(), false, Map.of());
 
